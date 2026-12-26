@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>童话一隅 · 网页试玩</title><link rel="icon" href="appicon.png">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#080812;color:#ffe5b4;overflow:hidden;font-family:system-ui,sans-serif}body{display:flex;flex-direction:column}header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px max(10px,env(safe-area-inset-right)) 5px max(10px,env(safe-area-inset-left));background:#161222;font-size:14px}a,button{background:#2b2036;border:1px solid #a47a54;color:#ffe5b4;padding:6px 12px;font:inherit;text-decoration:none;cursor:pointer}main{position:relative;flex:1;overflow:hidden;min-height:0;background:black}canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}#load{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#090814;padding:5vw}#load[hidden]{display:none}img{width:78px;margin:auto;border-radius:16px}progress{margin:16px auto;width:min(60vw,320px);accent-color:#ffbc57}p{margin:8px 0;color:#d5c5bb}#retry{margin:auto}small{display:none}@media (orientation:portrait){small{display:block;text-align:center;padding:8px}}:fullscreen header,:fullscreen small{display:none}
+</style></head><body><header><a href="./">回到主页</a><span>童话一隅 · 1.0.0</span><button id="full">全屏试玩</button></header>
+<main id="stage"><canvas id="canvas" tabindex="0" aria-label="童话一隅" oncontextmenu="return false"></canvas>
+<section id="load"><img src="appicon.png" alt=""><h2>童话一隅</h2><div id="msg" role="status">正在点亮迷途镇的灯火…</div><progress id="bar" max="100" value="0"></progress><p id="hint">首次加载约 58 MB，请稍候</p><button hidden id="retry" onclick="location.reload()">重新加载</button></section></main><small>横过手机，能看清更多细节</small>
+<script src="files.js"></script><script src="parts.js"></script><script>
+let bytes=0;const $=s=>document.getElementById(s),total=files['clock.pck'].size+files['clock.wasm'].size;
+function update(n){bytes+=n;let num=Math.floor(bytes/total*100);$('bar').value=num;$('msg').textContent=num===100?'正在唤醒古堡…':'加载游戏资源　'+num+'%'}
+function problem(e){$('load').hidden=false;$('bar').hidden=true;$('msg').textContent='暂时无法进入游戏';$('hint').textContent=e.message||e;$('retry').hidden=false}
+$('full').onclick=async()=>{try{await $('stage').requestFullscreen();screen.orientation?.lock?.('landscape')?.catch(()=>{})}catch(e){$('full').textContent='请横屏游玩'}}
+window.fetch=async (url,opts)=>{
+ const n=String(url.url||url).split('?')[0].split('/').pop()
+ if(n!=='clock.wasm'&&n!=='clock.pck')return rawFetch(url,opts)
+ const b=await bundle(n,update)
+ return new Response(b,{headers:{'Content-Type':n.endsWith('wasm')?'application/wasm':'application/octet-stream','Content-Length':String(b.size)}})
+}
+</script><script src="clock.js"></script><script>
+async function boot(){
+ if(!window.DecompressionStream||!window.Engine||Engine.getMissingFeatures({threads:false}).length)throw Error('请在新版 Chrome、Edge 或 Safari 中打开，开启 WebGL 2。')
+ const engine=new Engine({canvas:$('canvas'),executable:'clock',canvasResizePolicy:2,focusCanvas:true,ensureCrossOriginIsolationHeaders:false,onExit:()=>location.replace('./')})
+ await engine.startGame()
+ $('load').hidden=true
+ $('canvas').focus()
+}
+boot().catch(problem)
+</script></body></html>

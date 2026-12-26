@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>童话一隅 · 小红帽篇 | 网页试玩与安卓下载</title>
+<meta name="description" content="误入午夜古堡的小红帽，能带着逆时钟找到回家的路吗？像素风单人搜打撤游戏，支持网页试玩与安卓下载。">
+<meta property="og:image" content="cover.png"><meta name="theme-color" content="#0b0a17"><link rel="icon" href="appicon.png">
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;scroll-behavior:smooth;--gold:#f4cc87;--cream:#ffedc9;--line:#795034}
+body{margin:0;background:radial-gradient(ellipse at 50% 12%,#342039 0%,#161125 42%,#0b0914 77%) no-repeat,#0b0914;color:var(--cream);font-family:'Microsoft YaHei',system-ui,sans-serif}
+body:before{content:"";position:absolute;inset:0 0 auto;height:98vh;z-index:-1;background:radial-gradient(#db98672b 1px,transparent 1.5px) 0 0/37px 39px,radial-gradient(#e9c58928 1px,transparent 1.6px) 11px 14px/71px 65px;mask-image:linear-gradient(#000,transparent)}
+header,main,footer{width:min(94%,1040px);margin:auto}
+header{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:72px}
+h1,h2,.action{font-family:'Songti SC','SimSun',serif}
+h1{display:flex;align-items:center;gap:10px;letter-spacing:.12em;font-size:22px;margin:0}h1 img{width:38px;border-radius:10px;border:1px solid #d69d6e}
+a{color:var(--gold);text-decoration:none}nav{display:flex;gap:30px;font-size:15px}nav a:hover,footer a:hover{color:white;text-decoration:underline}
+.hero{position:relative;max-width:100%;background:#100d1c;border:1px solid #bc8555;box-shadow:0 22px 80px #04010ba3,0 0 0 4px #100b1c,0 0 0 5px #70402d}
+.art{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.hero:before,.hero:after{position:absolute;content:"✦";color:#ffe0a3;text-shadow:0 0 6px #ff965c;font-size:23px;line-height:1;top:-11px;left:-11px}
+.hero:after{left:auto;right:-11px}
+.dock{text-align:center;background:linear-gradient(0deg,#120e1e 70%,transparent);position:relative;margin-top:-7.6%;padding:3.1% 12px 20px}
+.actions{display:flex;justify-content:center;gap:18px;align-items:stretch}
+.action{cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;font-weight:bold;font-size:clamp(19px,2.4vw,24px);letter-spacing:.09em;width:min(32%,280px);padding:15px 0;border:1px solid #ffe3a7;background:linear-gradient(#ffdc94,#e6a958);color:#361326;box-shadow:inset 0 0 0 3px #a26032,inset 0 0 0 4px #ffeda3,0 5px #6b3d25,0 7px 16px #0007}
+.action svg{fill:currentColor;width:24px;height:24px}
+#apk{background:linear-gradient(#af3841,#731d33);color:#ffebc3;box-shadow:inset 0 0 0 3px #6f172b,inset 0 0 0 4px #e39754,0 5px #431326,0 7px 16px #0007}
+.action:hover{filter:brightness(1.14);transform:translateY(-2px)}.action:active{transform:translateY(2px)}.action:disabled{cursor:wait}
+.meta{font-size:14px;color:#d7baa5;margin:21px auto 0;letter-spacing:.05em}#status{color:var(--gold);margin:14px auto 0}#status:empty{display:none}
+.lead{margin:41px auto 35px;text-align:center;font-family:'Songti SC','SimSun',serif;line-height:2;font-size:clamp(18px,2vw,22px);letter-spacing:.06em}.lead span{display:block;color:#db9f76;font-size:16px;letter-spacing:.26em}
+.below{display:grid;grid-template-columns:1.25fr 1fr;gap:42px;padding:0 10px}
+h2{font-size:23px;letter-spacing:.12em;display:flex;align-items:center;gap:12px;margin:12px 0 22px}h2:before{content:"✦";color:var(--gold);font-size:16px}h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#995733,#62403c44)}
+video{width:100%;display:block;aspect-ratio:16/9;border:1px solid var(--line);background:#090714}
+p{line-height:1.85;color:#ddd0c5;font-size:16px;margin:4px 0 16px}b{color:var(--gold);font-weight:500}footer{border-top:1px solid #483043;margin-top:42px;padding:21px 4px 33px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#bda497;font-size:14px}
+@media(max-width:730px){header,main,footer{width:92%}header{min-height:62px}h1{font-size:18px;gap:7px}h1 img{width:31px}nav{gap:15px;font-size:14px}.action{width:46%;gap:6px;padding:14px 0;letter-spacing:.03em;font-size:18px}.actions{gap:12px}.dock{margin:0;padding:18px 2px 12px}.action svg{width:18px}.meta{font-size:13px;letter-spacing:0;margin-top:18px}.below{display:block;padding:0 3px}h2{font-size:21px;margin:28px auto 16px}.lead{font-size:17px;margin:27px auto 23px;letter-spacing:0}.lead span{font-size:14px;letter-spacing:.12em}}
+</style></head>
+<body><header><h1><img alt="" src="appicon.png">童话一隅</h1><nav><a href="#movie">游戏实录</a><a href="#help">游玩须知</a></nav></header>
+<main><section class="hero"><img class="art" src="cover.png" fetchpriority="high" alt="小红帽在午夜古堡前打开了逆时钟">
+<div class="dock"><div class="actions">
+<a class="action" href="play.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h3v2h4v2h3v2h4v2h3v4h-3v2h-4v2h-3v2H7v2H4z"/></svg>网页试玩</a>
+<button class="action" id="apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 1h4v10h3V9h4v3h-3v3h-3v3H9v-3H6v-3H3V9h4v2h3zM2 18h4v2h12v-2h4v5H2z"/></svg><span id="caption">安卓下载</span></button>
+</div><p class="meta">正式版 1.0.0　·　单人像素冒险　·　APK 约 121 MB</p><div id="status" role="status"></div></div></section>
+<div class="lead"><span>小 红 帽 篇</span>“走过午夜，奶奶还在等我。”</div>
+<div class="below"><section id="movie"><h2>游戏实录</h2><video src="teaser.mp4" poster="town.png" controls preload="none" playsinline aria-label="小红帽篇玩法实录，含字幕和游戏原声"></video></section>
+<section id="help"><h2>游玩须知</h2>
+<p><b>十二分钟，六格行囊。</b> 搜寻宝箱，避开怪物，收获达标后回到青色归途门。想打破午夜的循环，还得把逆时钟平安带出来。</p>
+<p><b>网页试玩</b> 首次加载约 58 MB。手机建议横屏。点地面移动，长按开箱。电脑也可用 WASD 移动，按 J 攻击、Q 召唤狼影。</p>
+<p><b>安卓安装</b> 请用系统浏览器下载并打开 APK。网页进度保存在当前浏览器，与安卓应用分开。清除网站数据会清除网页存档。</p>
+</section></div></main><footer><span>童话一隅　·　小红帽篇</span><a href="OFL.txt">像素字体许可</a></footer>
+<script src="files.js"></script><script src="parts.js"></script><script>
+const apk=document.querySelector('#apk'),caption=document.querySelector('#caption'),note=document.querySelector('#status');
+let ready
+apk.onclick=async()=>{
+ let n=0
+ try{
+  if(!ready){
+   apk.disabled=true;caption.textContent='下载中 0%';note.textContent='正在下载，请保持页面打开。'
+   const b=await bundle('fairytale.apk',delta=>{n+=delta;caption.textContent=n===files['fairytale.apk'].size?'正在校验':'下载中 '+Math.floor(n/files['fairytale.apk'].size*100)+'%'})
+   ready=document.createElement('a');ready.href=URL.createObjectURL(b.slice(0,b.size,'application/vnd.android.package-archive'));ready.download='童话一隅-1.0.0.apk';ready.textContent='点此保存安装包';document.body.appendChild(ready)
+  }
+  note.replaceChildren('下载完成。未弹出保存提示？',ready);ready.click()
+ }catch(e){note.textContent=e.message}
+ finally{apk.disabled=false;caption.textContent=ready?'再次保存':'安卓下载'}
+}
+</script></body></html>
